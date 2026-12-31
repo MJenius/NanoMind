@@ -1,6 +1,6 @@
 # Current status — 2027-01-01
 
-**Phase 0 gates 0.1–0.5 met (setup/readiness only).** No controller trained, no strength or quality claims. Phase 1 has not started.
+**Phase 0 gates 0.1–0.5 met (setup/readiness only).** No controller trained, no strength or quality claims. Phase 1 development gates A and B passed.
 
 ## Gate evidence
 
@@ -38,8 +38,15 @@ $py = "vendor\tiny-chess-networks\.venv\Scripts\python.exe"; $env:PYTHONPATH = "
 & $py scripts/phase0_gates.py --model
 ```
 
-## Open items before Phase 1
+## Open items before independent evaluation
 
 - Owner review of licenses (Stockfish GPL-3.0 used offline only; Apache-2.0 upstream; CC0 Lichess) and project license.
 - Decide independent puzzle source / de-dup strategy; verify upstream data cutoff for game positions.
 
+## Phase 1 complete for development
+
+[Protocol](PHASE_1.md), [findings and commands](PHASE_1_RESULTS.md),
+[measured baselines](PHASE_1_METRICS.md). Local tests 11 passed and one
+upstream-only skip. Upstream integration 10 passed. Ruff clean. Next step is
+Phase 2 group-disjoint development splits and causal retention experiments.
+Keep pilot groups out of final tests. No independent performance claim.

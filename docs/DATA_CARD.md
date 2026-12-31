@@ -10,3 +10,11 @@ ChessBench smoke fixture acquired, copied from exact upstream revision with attr
 Local output `data/processed/endgames-pilot.jsonl` has SHA-256 `c1c2dbf9c511e4f25d3709f702f4071c35b1bf6497e45aa29ec5276649e89ff6`.
 
 The [Lichess manifest](../configs/lichess-subset-manifest.json) records 20,000 puzzles and 2,000 games sampled from stream prefixes. All 12 smoke IDs recur in the puzzle sample. Reserve both samples for development until overlap checks are complete.
+
+## P1-01 development data
+
+The [pilot protocol and limitations](PHASE_1_RESULTS.md) describe selection,
+position identity, exclusions and scoring. Manifest SHA-256
+`cf329f8b96ce83a24fc5f3fb3fd62f1b258c8c0f0fea957b0e6978b457891b25`.
+Reserve all 2,200 positions and their source groups for development. Future
+split generation must exclude overlaps with this manifest from final evaluation.

@@ -24,3 +24,15 @@ Local output `data/processed/endgames-pilot.jsonl` has SHA-256 `c1c2dbf9c511e4f2
 - Outcome: pass. Stockfish 19 UCI + mate probe; Syzygy probes; 20,000 puzzles 0 illegal; 2,000 games 0 parse errors; adapter final cycle bitwise equal to native (16k T=4, 123k T=16); 8/8 parity tests.
 - Timing (256 puzzle positions): 16k 8.9 ms/pos, 123k 41.7 ms/pos native; RSS 0.61 / 0.79 GB.
 - Negative finding: Lichess puzzle prefix contains all 12 ChessBench smoke IDs; not independent of upstream data.
+
+## P1-01 development pilot, 2027-01-01
+
+Base c4a3df2 with local Phase 1 edits. [Commands and limitations](PHASE_1_RESULTS.md)
+and [measurements](PHASE_1_METRICS.md). Seed 20270101. Windows i5-1240P, CPU,
+one thread for traces and Stockfish, one and two for single-position profiles.
+All 2,200 selected rows traced on both models. Verified 44,000 cycle outputs,
+6,088 exact move labels, 3,933 shallow and 222 deeper candidate evaluations.
+The first verification attempt encountered an unfinished trace batch. The
+complete verifier passed after extraction finished. Local output in
+`artifacts/phase1/`. The initial setup audit and both environment tests passed
+with the upstream-only skip in the NanoMind environment. No final evaluation.

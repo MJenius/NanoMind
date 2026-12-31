@@ -90,3 +90,33 @@ def test_rejects_extrapolated_cycles(checkpoint):
     inputs, masks = encode([net.adopt(ChessPosition.from_fen(chess.STARTING_FEN))])
     with pytest.raises(ValueError):
         trace_cycles(net, torch.from_numpy(inputs), torch.from_numpy(masks), net.body.loops + 1)
+
+
+def test_incremental(checkpoint):
+    from nanomind.adapter import best_indices, decode, initialize, step
+
+    _, net = checkpoint
+    fens = [
+        "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1",
+        "4k3/P7/8/8/8/8/8/4K3 w - - 0 1",
+        "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 3",
+        "7k/6Q1/6K1/8/8/8/8/8 b - - 0 1",
+        "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+    ]
+    positions = [net.adopt(ChessPosition.from_fen(f)) for f in fens]
+    x, m = map(torch.from_numpy, encode(positions))
+    for pos, mask in zip(positions, m, strict=True):
+        assert {pos.index_to_move(int(i)) for i in mask.nonzero().flatten()} == set(
+            pos.board.legal_moves
+        )
+    original = initialize(net, x, m)
+    a = original
+    with pytest.raises(ValueError):
+        decode(a)
+    for h in range(1, net.body.loops + 1):
+        a = step(a)
+        assert torch.equal(decode(a), trace_cycles(net, x, m, h).logits[-1])
+        assert best_indices(a)[-2:] == [None, None]
+        assert torch.equal(decode(step(original)), trace_cycles(net, x, m, 1).logits[0])
+    with pytest.raises(ValueError):
+        step(a)

@@ -59,17 +59,56 @@ def trace_cycles(
     cycles = native if cycles is None else cycles
     if not 1 <= cycles <= native:
         raise ValueError(f"cycles must be in [1, {native}], not {cycles}")
-    if native == 1:
-        tokens = _embed(body, inputs)
+
+    state = initialize(network, inputs, masks)
+    scores, states = [], []
+    for _ in range(cycles):
+        state = step(state)
+        scores.append(decode(state))
+        states.append(state.tokens)
+    return CycleTrace(torch.stack(scores), torch.stack(states))
+
+
+@dataclass(frozen=True)
+class State:
+    network: object
+    masks: torch.Tensor
+    embedded: torch.Tensor
+    tokens: torch.Tensor
+    prev_delta: torch.Tensor | None = None
+    cycle: int = 0
+
+
+@torch.no_grad()
+def initialize(network, inputs, masks):
+    x = _embed(network.body, inputs)
+    return State(network, masks, x, x)
+
+
+@torch.no_grad()
+def decode(state):
+    if not state.cycle:
+        raise ValueError("step before decoding")
+    return _decode(state.network, state.tokens, state.masks)
+
+
+def best_indices(state):
+    return [
+        int(i) if valid else None
+        for i, valid in zip(decode(state).argmax(-1), state.masks.any(-1), strict=True)
+    ]
+
+
+@torch.no_grad()
+def step(state):
+    body = state.network.body
+    tokens, embedded, prev_delta, loop = state.tokens, state.embedded, state.prev_delta, state.cycle
+    if loop >= body.loops:
+        raise ValueError("native horizon exhausted")
+    if body.loops == 1:
         for block in body.blocks:
             tokens = block(tokens, body.relative_keys)
-        return CycleTrace(_decode(network, tokens, masks)[None], tokens[None])
-
-    tokens = _embed(body, inputs)
-    embedded = tokens
-    prev_delta = None
-    all_logits, all_states = [], []
-    for loop in range(cycles):
+    else:
         tokens_before = tokens
         x_in = tokens
         if body.later_passes:
@@ -96,6 +135,5 @@ def trace_cycles(
             tokens = new_tokens
         else:
             tokens = y
-        all_states.append(tokens)
-        all_logits.append(_decode(network, tokens, masks))
-    return CycleTrace(torch.stack(all_logits), torch.stack(all_states))
+
+    return State(state.network, state.masks, embedded, tokens, prev_delta, loop + 1)
