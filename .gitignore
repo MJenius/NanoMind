@@ -1,0 +1,56 @@
+# Python environments and tooling
+.venv/
+.venv-*/
+.uv-cache/
+.uv-python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Local research assets (small curated fixtures/manifests are tracked separately)
+/data/raw/
+/data/processed/
+/data/cache/
+/artifacts/
+/models/
+/vendor/
+/tools/bin/
+/runs/
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.onnx.data
+*.rtbw
+*.rtbz
+*.pgn.zst
+*.csv.zst
+*.parquet
+*.sqlite*
+*.part
+
+# Web build artifacts; do not ignore lockfiles
+node_modules/
+web/dist/
+web/.vite/
+web/coverage/
+
+# Local secrets and machine-specific files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.log

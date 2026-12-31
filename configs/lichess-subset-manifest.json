@@ -1,0 +1,23 @@
+{
+  "license": "CC0-1.0 (Lichess open database)",
+  "selection": "first N records of the stream (prefix sample, not random)",
+  "puzzles": {
+    "url": "https://database.lichess.org/lichess_db_puzzle.csv.zst",
+    "last_modified": "Tue, 01 Dec 2026 20:55:29 GMT",
+    "etag": "\"6b0f3441-128994a6\"",
+    "content_length": "311006374",
+    "path": "data/raw/puzzles/lichess-puzzles.csv",
+    "records": 20000,
+    "sha256": "6f1ac1d5946f6a1d44f2e2475aed76bc225bfcca13bb8b1e69f1021604816d4d"
+  },
+  "games": {
+    "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst",
+    "last_modified": "Wed, 02 Dec 2026 17:25:09 GMT",
+    "etag": "\"6b105475-730eb1c4b\"",
+    "content_length": "30885485643",
+    "path": "data/raw/games/sample.pgn",
+    "records": 2000,
+    "month": "2026-11",
+    "sha256": "1781a48aaef9acf3b4d5a2946048d3417a6d8eba054add9e42e613fe4de15e3a"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "upstream": {
+    "repository": "https://github.com/AkritW/tiny-chess-networks",
+    "commit": "c1a19e395d33448cb474be54bfa4f423257572f7",
+    "model_hub": "https://huggingface.co/akritw/tiny-chess-networks",
+    "model_hub_revision": "8b053e57b5135e542a5fd02bf06f0659a4654da3",
+    "license": "Apache-2.0 (upstream declaration)",
+    "native_python": "3.13",
+    "local_clone": "vendor/tiny-chess-networks"
+  },
+  "assets": [
+    {
+      "id": "smoke-chessbench",
+      "role": "smoke_only",
+      "source": "https://github.com/AkritW/tiny-chess-networks/blob/c1a19e395d33448cb474be54bfa4f423257572f7/tests/data/chessbench-puzzles-sample.csv",
+      "revision": "c1a19e395d33448cb474be54bfa4f423257572f7",
+      "git_blob_sha1": "2fb73ecebe27be24ba8a3c4228ed5fb49cca21ea",
+      "path": "tests/fixtures/chessbench-smoke.csv",
+      "license": "CC-BY-4.0 / CC0 underlying Lichess data",
+      "required_for_setup": true
+    },
+    {
+      "id": "checkpoint-123k",
+      "role": "primary_research_candidate",
+      "source": "https://huggingface.co/akritw/tiny-chess-networks",
+      "revision": "8b053e57b5135e542a5fd02bf06f0659a4654da3",
+      "path": "models/123k.pt",
+      "sha256": "c0d8c0658af0b29329368e904ee0e44b0e4fe746b20602515dc5fcda530c2365",
+      "license": "Apache-2.0 (HF LICENSE at pinned revision)",
+      "required_for_setup": true,
+      "native_cycles_from_recipe": 16,
+      "recipe": "configs/release/123k-pruned.toml",
+      "nonzero_weights_reported": 123204,
+      "total_weights_reported": 609152
+    },
+    {
+      "id": "checkpoint-16k",
+      "role": "smaller_backbone_comparison",
+      "source": "https://huggingface.co/akritw/tiny-chess-networks",
+      "revision": "8b053e57b5135e542a5fd02bf06f0659a4654da3",
+      "path": "models/16k.pt",
+      "sha256": "5c77bae9570d291c191e97d38ca79b423f77eb89fc089495565319761f9f1e5f",
+      "license": "Apache-2.0 (HF LICENSE at pinned revision)",
+      "required_for_setup": true,
+      "native_cycles_from_recipe": 4,
+      "recipe": "configs/release/16k-pruned.toml",
+      "nonzero_weights_reported": 16498,
+      "total_weights_reported": 83726
+    },
+    {
+      "id": "stockfish-reference",
+      "role": "offline_teacher",
+      "source": "https://github.com/official-stockfish/Stockfish/releases/download/sf_19/stockfish-windows-x86-64-universal.zip",
+      "revision": "sf_19",
+      "path": "tools/bin/stockfish.exe",
+      "sha256": "45bc8e4969147db9c2eb533810637994619bff0eacc81ccfd9854394901bcbd0",
+      "license": "GPL-3.0 (Copying.txt in release archive)",
+      "required_for_setup": true,
+      "archive_sha256": "3c8bf1f9ea66a09350a40df4f632288285ac206d99f33ab5842c408fc30b48a7"
+    },
+    {
+      "id": "lichess-puzzles",
+      "role": "tactics_source",
+      "source": "https://database.lichess.org/#puzzles",
+      "revision": "Last-Modified Tue, 01 Dec 2026 20:55:29 GMT; ETag \"6b0f3441-128994a6\"",
+      "path": "data/raw/puzzles/lichess-puzzles.csv",
+      "sha256": "6f1ac1d5946f6a1d44f2e2475aed76bc225bfcca13bb8b1e69f1021604816d4d",
+      "license": "CC0-1.0",
+      "required_for_setup": true,
+      "selection": "first 20000 rows (prefix); overlaps ChessBench smoke ids, NOT independent of upstream"
+    },
+    {
+      "id": "lichess-games",
+      "role": "general_positions_source",
+      "source": "https://database.lichess.org/",
+      "revision": "2026-11; ETag \"6b105475-730eb1c4b\"",
+      "path": "data/raw/games/sample.pgn",
+      "sha256": "1781a48aaef9acf3b4d5a2946048d3417a6d8eba054add9e42e613fe4de15e3a",
+      "license": "CC0-1.0 for database exports; verify selected subset provenance",
+      "required_for_setup": true,
+      "selection": "first 2000 games of 2026-11 rated standard export (prefix)"
+    },
+    {
+      "id": "syzygy-KQvK.rtbw",
+      "role": "offline_exact_endgame",
+      "source": "https://github.com/niklasf/python-chess/blob/v1.11.2/data/syzygy/regular/KQvK.rtbw",
+      "revision": "v1.11.2",
+      "path": "data/raw/syzygy/KQvK.rtbw",
+      "sha256": "45c453e5113a714bd4ece1cb5ba78cf5d21dd8b06f89708675d164fbe9bd3b53",
+      "license": "local research only pending distribution review",
+      "required_for_setup": true
+    },
+    {
+      "id": "syzygy-KQvK.rtbz",
+      "role": "offline_exact_endgame",
+      "source": "https://github.com/niklasf/python-chess/blob/v1.11.2/data/syzygy/regular/KQvK.rtbz",
+      "revision": "v1.11.2",
+      "path": "data/raw/syzygy/KQvK.rtbz",
+      "sha256": "ad20819e947f38bf06865a888dbde488ee4a34d2aa64b5727e1882313b1273a3",
+      "license": "local research only pending distribution review",
+      "required_for_setup": true
+    },
+    {
+      "id": "syzygy-KRvK.rtbw",
+      "role": "offline_exact_endgame",
+      "source": "https://github.com/niklasf/python-chess/blob/v1.11.2/data/syzygy/regular/KRvK.rtbw",
+      "revision": "v1.11.2",
+      "path": "data/raw/syzygy/KRvK.rtbw",
+      "sha256": "37f8601644113dc83be9822913d6ecf75e5c8b7eeb11b7689c38a3ff986d2a48",
+      "license": "local research only pending distribution review",
+      "required_for_setup": true
+    },
+    {
+      "id": "syzygy-KRvK.rtbz",
+      "role": "offline_exact_endgame",
+      "source": "https://github.com/niklasf/python-chess/blob/v1.11.2/data/syzygy/regular/KRvK.rtbz",
+      "revision": "v1.11.2",
+      "path": "data/raw/syzygy/KRvK.rtbz",
+      "sha256": "9ce83c0f6204fcca761c4203a4644ad2993462749fa39ac27815a29dee740b20",
+      "license": "local research only pending distribution review",
+      "required_for_setup": true
+    }
+  ]
+}

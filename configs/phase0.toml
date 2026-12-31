@@ -1,0 +1,30 @@
+# Initial parameters; pilot evidence is required before final protocol freeze.
+[compute]
+device = "cpu"
+threads = 2
+benchmark_threads = 1
+memory_target_gib = 8
+artifact_target_gib = 5
+
+[pilot]
+seed = 20270101
+controller_seeds = [17, 31, 47]
+smoke_positions = 32
+endgame_positions = 500
+tactic_positions = 500
+general_positions = 1000
+stress_positions = 200
+paired_games_debug = 20
+
+[teacher]
+threads = 1
+hash_mib = 64
+nodes_per_candidate = 10000
+audit_nodes_per_candidate = 100000
+# Provisional budgets; version and adequacy remain unverified.
+
+[split]
+train = 0.70
+validation = 0.15
+test = 0.15
+# Group by source game and transposition clusters before assigning splits.

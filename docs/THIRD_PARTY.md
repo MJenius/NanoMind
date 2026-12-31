@@ -1,0 +1,9 @@
+# Third-party provenance and release obligations
+
+- Akrit Woranithiphong, Tiny Chess Networks Without Explicit Search (2026), https://arxiv.org/abs/2612.45989. Source: https://github.com/AkritW/tiny-chess-networks, pinned commit c1a19e395d33448cb474be54bfa4f423257572f7. Upstream marks code and released checkpoints Apache-2.0; inspect actual files and retain LICENSE and notices when incorporating them. Upstream reports teacher weights lacked stated license; do not fetch/redistribute those weights. Source metadata is not a legal clearance of all derivative artifacts.
+- tests/fixtures/chessbench-smoke.csv is the upstream sample from that exact commit, Git blob 2fb73ecebe27be24ba8a3c4228ed5fb49cca21ea. Source: https://github.com/AkritW/tiny-chess-networks/blob/c1a19e395d33448cb474be54bfa4f423257572f7/tests/data/chessbench-puzzles-sample.csv. Upstream THIRD_PARTY_NOTICES.txt identifies Google DeepMind ChessBench (CC-BY 4.0) and underlying Lichess puzzle data (CC0). No substantive transformations; copied for smoke-only checks. Original project: https://github.com/google-deepmind/searchless_chess. Licenses: https://creativecommons.org/licenses/by/4.0/ and https://creativecommons.org/publicdomain/zero/1.0/.
+- python-chess (GPL-3.0-or-later), Stockfish (GPL-3.0): external dependencies/tools; review the implications for the final released package and any redistribution. Do not bundle binaries without appropriate notices/source obligations and owner approval.
+- Lichess database exports: https://database.lichess.org/ (CC0). Syzygy: confirm file-specific license/distribution and published checksums of selected mirror.
+- No browser assets are bundled; select original or properly licensed pieces in Phase 4.
+
+Original NanoMind source license is not yet selected. Before public GitHub publication, audit dependencies, model licenses, files, and required notices with owner; avoid asserting all project artifacts have a uniform license.

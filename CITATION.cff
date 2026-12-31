@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use NanoMind's research code or results, please cite the corresponding version and attribute the upstream model separately."
+title: "NanoMind: Learning When to Think, Stop, and Recall Under Limited Computational Budgets"
+type: software
+authors:
+  - family-names: Jose
+    given-names: Mevin
+version: "0.1.0"
+references:
+  - type: generic
+    title: "Tiny Chess Networks Without Explicit Search"
+    authors:
+      - family-names: Woranithiphong
+        given-names: Akrit
+    year: 2026
+    url: "https://arxiv.org/abs/2612.45989"
