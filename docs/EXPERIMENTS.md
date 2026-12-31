@@ -36,3 +36,12 @@ The first verification attempt encountered an unfinished trace batch. The
 complete verifier passed after extraction finished. Local output in
 `artifacts/phase1/`. The initial setup audit and both environment tests passed
 with the upstream-only skip in the NanoMind environment. No final evaluation.
+
+## P2-01 development, 2027-01-01
+
+Base ca64d63 plus local edits. [Execution, limitations and results](PHASE_2_RESULTS.md).
+[Tables and hashes](PHASE_2_METRICS.md). The first K=0 replay failed on empty
+memory and the first evaluation passed a wrapper to the scorer. Both were
+corrected before the full sweep. MLP iteration warnings retained as a limitation.
+The preliminary sparse profile overlapped another task. The separate timing
+run supersedes it. No final test. All 768 live decisions agreed with replay.

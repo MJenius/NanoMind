@@ -1,6 +1,6 @@
 # Current status — 2027-01-01
 
-**Phase 0 gates 0.1–0.5 met (setup/readiness only).** No controller trained, no strength or quality claims. Phase 1 development gates A and B passed.
+**Phase 0 gates 0.1–0.5 met (setup/readiness only).** Phase 2 controller trained on development data only. Phase 1 development gates A and B passed.
 
 ## Gate evidence
 
@@ -47,6 +47,15 @@ $py = "vendor\tiny-chess-networks\.venv\Scripts\python.exe"; $env:PYTHONPATH = "
 
 [Protocol](PHASE_1.md), [findings and commands](PHASE_1_RESULTS.md),
 [measured baselines](PHASE_1_METRICS.md). Local tests 11 passed and one
-upstream-only skip. Upstream integration 10 passed. Ruff clean. Next step is
-Phase 2 group-disjoint development splits and causal retention experiments.
-Keep pilot groups out of final tests. No independent performance claim.
+upstream-only skip. Upstream integration 10 passed. Ruff clean.
+
+## Phase 2 development implementation and evaluation
+
+[Design](PHASE_2.md), [results and commands](PHASE_2_RESULTS.md),
+[validation and live timing](PHASE_2_METRICS.md). P2-01 covers 57 model
+files, 768 matching live/replay decisions and three decision schedules.
+Local tests 15 passed with one upstream-only skip, upstream integration
+10 passed, Ruff clean. No confirmed general advantage. Keep fixed references
+and the experimental policies separate. Before Phase 3, freeze the cost and
+quality criteria, improve rare stress coverage and establish new independent
+groups. Leave all current data in development.

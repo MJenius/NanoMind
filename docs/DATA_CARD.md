@@ -18,3 +18,10 @@ position identity, exclusions and scoring. Manifest SHA-256
 `cf329f8b96ce83a24fc5f3fb3fd62f1b258c8c0f0fea957b0e6978b457891b25`.
 Reserve all 2,200 positions and their source groups for development. Future
 split generation must exclude overlaps with this manifest from final evaluation.
+
+## P2-01
+
+Source groups and normalized board keys are unique in Phase 1. Stratified
+development folds in artifacts/phase2/split.json keep both networks and every
+cycle together. Game 700/300, puzzle 350/150, exact 500 evaluation only,
+stress 200 excluded from quality experiments. All are development data.

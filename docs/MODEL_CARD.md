@@ -11,3 +11,11 @@ returns a separate state retaining the initial embedding and momentum. Empty
 legal masks map to None in best_indices. Both checkpoint tiers reproduced native
 final logits on every pilot batch. See [CPU profiles](PHASE_1_METRICS.md).
 No learned controller or live teacher access was added.
+
+## P2-01 controller
+
+See [training and live runtime](PHASE_2_RESULTS.md). Compact NumPy weights
+from ridge and 16-unit MLP fits. Each model is specific to a backbone, observation
+schedule and training objective. Deployment experiments use the game scorer only.
+Do not infer playing strength from validation. The 123k stride-four policy loses
+some quality versus native, and dense adaptive inference has higher latency.

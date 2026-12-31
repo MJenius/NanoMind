@@ -14,3 +14,5 @@
 | 2027-01-01 | Lichess puzzle prefix treated as non-independent | Overlaps ChessBench; Phase 1 needs de-dup or alternate source. |
 | 2027-01-01 | P1-01 keeps all 2,200 records development-only | Unknown upstream membership and prefix sampling. Preserve source groups for future exclusion. |
 | 2027-01-01 | Report general score gaps at 0.02, 0.05 and 0.10 | The stronger-label audit found candidate ranking reversals. Retain the planned primary tolerance and expose sensitivity. |
+| 2027-01-01 | Compare every-cycle and stride-four observation | Live decoding overhead outweighed cycle savings. The stride-four follow-up reduces overhead but loses quality. |
+| 2027-01-01 | Retain fixed reference and experimental joint policies | No robust general retention win. Puzzle specialist remains separate. |
